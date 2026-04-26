@@ -53,7 +53,8 @@ class JuegoController extends Controller
         $regiones    = Precio::select('region')->distinct()->whereNotNull('region')->orderBy('region')->pluck('region');
         $monedas     = Precio::select('moneda')->distinct()->whereNotNull('moneda')->orderBy('moneda')->pluck('moneda');
 
-        return view('juegos.index', compact('juegos', 'plataformas', 'tipos', 'regiones', 'monedas'));
+        $ultimaActualizacion = Precio::orderByDesc('fecha_scrape')->value('fecha_scrape');
+        return view('juegos.index', compact('juegos', 'plataformas', 'tipos', 'regiones', 'monedas', 'ultimaActualizacion'));
     }
 
     private function hayFiltrosPrecio(Request $request): bool

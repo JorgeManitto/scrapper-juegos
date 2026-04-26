@@ -57,6 +57,8 @@
             </div>
             <span class="mono text-xs text-xb-muted">
                 {{ $juegos->total() }} juegos en catálogo
+                -
+                Última actualización: {{ $ultimaActualizacion->format('d M Y H:i') }}
             </span>
         </div>
     </header>
